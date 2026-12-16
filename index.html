@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>colours</title>
+<style>
+  :root {
+    --bg: #0d0d12;
+    --fg: #e8e8ee;
+    --muted: #7c7c8a;
+    --card: #17171f;
+    --border: #262633;
+    --accent: #b45cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    padding: 48px 20px 64px;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    letter-spacing: 0.04em;
+  }
+  p.sub { color: var(--muted); margin: 0 0 24px; font-size: 0.9rem; }
+  p.sub code { color: var(--accent); }
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--fg);
+    font: inherit;
+    margin-bottom: 20px;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+  #none { color: var(--muted); display: none; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>colours</h1>
+  <p class="sub">use <code>!colour name</code> in chat, e.g. <code>!colour red</code></p>
+  <input id="q" type="search" placeholder="search colours..." autocomplete="off">
+  <ul id="list"></ul>
+  <p id="none">no colours found</p>
+</main>
+<script>
+  var colours = [
+    "green","red","blue","cyan","purple","pink","orange","yellow","amber","white",
+    "lime","mint","emerald","forest","neongreen","seafoam",
+    "crimson","scarlet","maroon","coral","salmon","cherry",
+    "navy","royal","sky","ice","electric","midnight","teal","turquoise",
+    "violet","lavender","indigo","magenta","orchid","plum","grape",
+    "hotpink","rose","bubblegum","fuchsia",
+    "gold","peach","tangerine","apricot","lemon","sunflower",
+    "brown","chocolate","copper","bronze","tan",
+    "black","charcoal","grey","silver","slate","darkgrey",
+    "neonblue","neonpink","neonorange","neonyellow","cyberpurple","matrix",
+    "rainbow","sunset","ocean","fire","synthwave","forestglow","cottoncandy",
+    "goldrush","purplehaze","icefire","aurora","tropical","galaxy","lava",
+    "berry","candy","neon","steel","rosegold","monochrome","pride","vaporwave","watermelon"
+  ];
+  var list = document.getElementById("list");
+  var none = document.getElementById("none");
+  var q = document.getElementById("q");
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var shown = colours.filter(function (c) { return c.indexOf(term) !== -1; });
+    list.innerHTML = shown.map(function (c) { return "<li>" + c + "</li>"; }).join("");
+    none.style.display = shown.length ? "none" : "block";
+  }
+  q.addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
