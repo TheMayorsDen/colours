@@ -42,6 +42,15 @@
     margin-bottom: 20px;
   }
   input:focus { outline: none; border-color: var(--accent); }
+  .section { margin: 0 0 28px; }
+  h2 {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
   ul {
     list-style: none;
     margin: 0;
@@ -65,34 +74,64 @@
   <h1>colours</h1>
   <p class="sub">use <code>!colour name</code> in chat, e.g. <code>!colour red</code></p>
   <input id="q" type="search" placeholder="search colours..." autocomplete="off">
-  <ul id="list"></ul>
+  <div id="sections"></div>
   <p id="none">no colours found</p>
 </main>
 <script>
-  var colours = [
-    "green","red","blue","cyan","purple","pink","orange","yellow","amber","white",
-    "lime","mint","emerald","forest","neongreen","seafoam",
-    "crimson","scarlet","maroon","coral","salmon","cherry",
-    "navy","royal","sky","ice","electric","midnight","teal","turquoise",
-    "violet","lavender","indigo","magenta","orchid","plum","grape",
-    "hotpink","rose","bubblegum","fuchsia",
-    "gold","peach","tangerine","apricot","lemon","sunflower",
-    "brown","chocolate","copper","bronze","tan",
-    "black","charcoal","grey","silver","slate","darkgrey",
-    "neonblue","neonpink","neonorange","neonyellow","cyberpurple","matrix",
-    "rainbow","sunset","ocean","fire","synthwave","forestglow","cottoncandy",
-    "goldrush","purplehaze","icefire","aurora","tropical","galaxy","lava",
-    "berry","candy","neon","steel","rosegold","monochrome","pride","vaporwave","watermelon"
+  var groups = [
+    { title: "Basic colours", colours: [
+      "red", "green", "blue", "yellow", "orange", "purple", "pink", "cyan", "white", "black"
+    ]},
+    { title: "Greens", colours: [
+      "lime", "mint", "emerald", "forest", "neongreen", "seafoam", "forestglow"
+    ]},
+    { title: "Blues & teals", colours: [
+      "navy", "royal", "sky", "ice", "electric", "midnight", "teal", "turquoise", "neonblue", "ocean"
+    ]},
+    { title: "Reds & pinks", colours: [
+      "crimson", "scarlet", "maroon", "coral", "salmon", "cherry", "hotpink", "rose", "bubblegum", "fuchsia"
+    ]},
+    { title: "Purples", colours: [
+      "violet", "lavender", "indigo", "magenta", "orchid", "plum", "grape", "cyberpurple", "purplehaze"
+    ]},
+    { title: "Yellows & oranges", colours: [
+      "amber", "gold", "peach", "tangerine", "apricot", "lemon", "sunflower", "neonorange", "neonyellow", "goldrush"
+    ]},
+    { title: "Browns & neutrals", colours: [
+      "brown", "chocolate", "copper", "bronze", "tan", "charcoal", "grey", "silver", "slate", "darkgrey", "steel"
+    ]},
+    { title: "Neon & special", colours: [
+      "neon", "matrix", "neonpink", "monochrome"
+    ]},
+    { title: "Gradients", colours: [
+      "rainbow", "sunset", "ocean", "fire", "synthwave", "forestglow", "cottoncandy",
+      "goldrush", "purplehaze", "icefire", "aurora", "tropical", "galaxy", "lava",
+      "berry", "candy", "neon", "steel", "rosegold", "monochrome", "pride", "vaporwave", "watermelon"
+    ]}
   ];
-  var list = document.getElementById("list");
+
+  var sections = document.getElementById("sections");
   var none = document.getElementById("none");
   var q = document.getElementById("q");
+
   function render() {
     var term = q.value.trim().toLowerCase();
-    var shown = colours.filter(function (c) { return c.indexOf(term) !== -1; });
-    list.innerHTML = shown.map(function (c) { return "<li>" + c + "</li>"; }).join("");
-    none.style.display = shown.length ? "none" : "block";
+    var total = 0;
+
+    sections.innerHTML = groups.map(function (group) {
+      var shown = group.colours.filter(function (c) {
+        return c.toLowerCase().indexOf(term) !== -1;
+      });
+      if (!shown.length) return "";
+      total += shown.length;
+      return '<section class="section"><h2>' + group.title + '</h2><ul>' +
+        shown.map(function (c) { return "<li>" + c + "</li>"; }).join("") +
+        '</ul></section>';
+    }).join("");
+
+    none.style.display = total ? "none" : "block";
   }
+
   q.addEventListener("input", render);
   render();
 </script>
