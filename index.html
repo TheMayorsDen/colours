@@ -67,12 +67,47 @@
     font-size: 0.95rem;
   }
   #none { color: var(--muted); display: none; margin-top: 16px; }
+  .commands {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0 0 24px;
+  }
+  .commands h2 { margin-bottom: 14px; }
+  .command-list { display: grid; gap: 10px; }
+  .command-row {
+    display: grid;
+    grid-template-columns: minmax(145px, 190px) 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .command-row code { color: var(--accent); white-space: nowrap; }
+  .command-row span { color: var(--fg); }
+  @media (max-width: 520px) {
+    .command-row { grid-template-columns: 1fr; gap: 2px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>colours</h1>
-  <p class="sub">use <code>!colour name</code> in chat, e.g. <code>!colour red</code></p>
+  <p class="sub">Choose a colour from the list and use its name in chat.</p>
+
+  <section class="commands" aria-label="Colour chat commands">
+    <h2>Chat commands</h2>
+    <div class="command-list">
+      <div class="command-row"><code>!colour</code><span>Randomly picks a colour.</span></div>
+      <div class="command-row"><code>!colour again</code><span>Picks another random colour. Use this whenever you want a new random choice.</span></div>
+      <div class="command-row"><code>!colour red</code><span>Changes the theme to the colour you name. Replace <code>red</code> with any colour or gradient listed below.</span></div>
+      <div class="command-row"><code>!colour off</code><span>Turns the colour theme off.</span></div>
+      <div class="command-row"><code>!colour on</code><span>Turns the theme back on using the last colour you selected.</span></div>
+      <div class="command-row"><code>!colour toggle</code><span>Switches the theme between on and off.</span></div>
+    </div>
+  </section>
+
   <input id="q" type="search" placeholder="search colours..." autocomplete="off">
   <div id="sections"></div>
   <p id="none">no colours found</p>
